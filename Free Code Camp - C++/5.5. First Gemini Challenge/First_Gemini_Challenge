@@ -1,0 +1,20 @@
+#include <iostream>
+#include <string>
+
+int main(){
+
+    // std::string raw_profile = "USER:Eiliya_Moghaddam|MAIL:eiliya.dev@github.com|LANG:C++";
+
+
+    std::cout << "========================================" << std::endl;
+    std::cout << "  DEVELOPER ID CARD " << "[" << "" << "]" << std::endl;
+    std::cout << "========================================" << std::endl;
+    std::cout << "  Name         : " << "" << std::endl;
+    std::cout << "  Dev Language : " << "" << std::endl;
+    std::cout << "  Email        : " << "" << std::endl;
+    std::cout << "  Domain       : " << "" << std::endl;
+    std::cout << "  Raw Size     : " << "" << std::endl;
+    std::cout << "========================================" << std::endl;
+
+    return 0;
+}
