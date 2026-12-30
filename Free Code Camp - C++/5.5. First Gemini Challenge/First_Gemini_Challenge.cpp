@@ -2,6 +2,7 @@
 
 #include <iostream>
 #include <string>
+#include <algorithm>
 
 int main(){
 
@@ -9,28 +10,28 @@ int main(){
  
     //Phase 1: Parsing
 
-    std::size_t name_start = raw_profile.find(':') + 1;
-    std::size_t name_end = raw_profile.find('|', name_start);
+    const std::size_t name_start = raw_profile.find(':') + 1;
+    const std::size_t name_end = raw_profile.find('|', name_start);
     std::string dev_name = raw_profile.substr(name_start, name_end - name_start);
 
     //Phase 2: String Manipulation
 
-    std::size_t underscore_pos = dev_name.find('_');
-    char first_inital = dev_name[0];
-    char last_inital = dev_name.find(underscore_pos) +1;
-    
+    const std::size_t underscore_pos = dev_name.find('_');
+    const char first_initial = dev_name[0];
+    const char last_initial = dev_name[underscore_pos + 1];
+    std::replace(dev_name.begin(), dev_name.end(), '_', ' ');
 
     // Phase 3: Formatted Output
 
-    std::cout << "========================================" << std::endl;
-    std::cout << "    DEVELOPER ID CARD " << "[" << first_inital << "." << last_inital << "]" << std::endl;
-    std::cout << "========================================" << std::endl;
+    std::cout << "========================================\n";
+    std::cout << "    DEVELOPER ID CARD " << "[" << first_initial << "." << last_initial << "]\n";
+    std::cout << "========================================\n";
     std::cout << "  Name         : " << dev_name << std::endl;
-    // std::cout << "  Dev Language : " << "..." << std::endl;
-    // std::cout << "  Email        : " << "..." << std::endl;
-    // std::cout << "  Domain       : " << "..." << std::endl;
-    // std::cout << "  Raw Size     : " << "..." << std::endl;
-    std::cout << "========================================" << std::endl;
+    // std::cout << "  Dev Language : " << "..." << 
+    // std::cout << "  Email        : " << "..." << 
+    // std::cout << "  Domain       : " << "..." << 
+    // std::cout << "  Raw Size     : " << "..." << 
+    std::cout << "========================================\n";
 
     return 0;
 }
